@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Rent, water bills and M-PESA payments for small landlords. Works offline." />
+    <meta name="theme-color" content="#eef1f4" />
+    <meta property="og:title" content="Pangisha" />
+    <meta property="og:description" content="Rent, water bills and M-PESA payments for small landlords. Works offline." />
+    <meta property="og:type" content="website" />
+    <script>
+      // Pick the colours before the first paint. src/lib/theme.ts does the same later.
+      ;(function () {
+        var theme
+        try {
+          theme = JSON.parse(localStorage.getItem('pangisha.settings') || '{}').theme
+        } catch (e) {}
+        var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        if (dark) document.querySelector('meta[name="theme-color"]').content = '#121722'
+      })()
+    </script>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Pangisha</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Pangisha needs JavaScript. Please turn it on in your browser settings.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

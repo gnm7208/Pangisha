@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/standard.css';
+
+:root {
+  color-scheme: light;
+  --page: #eef1f4;
+  --surface: #ffffff;
+  --ink: #17202f;
+  --muted: #536071;
+  --line: #d2d9e1;
+  --edge: #7a8798;
+  --accent: #22314d;
+  --accent-text: #22314d;
+  /* The building stays at dusk in both themes, so its lit windows always show. */
+  --wall: #22314d;
+  --pane: #18233a;
+  --lamp: #ffc24a;
+  --good: #17693a;
+  --good-bg: #e0f3e7;
+  --bad: #a62b1f;
+  --bad-bg: #fbe7e4;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #121722;
+  --surface: #1b2230;
+  --ink: #edf1f6;
+  --muted: #a4afc0;
+  --line: #333e50;
+  --edge: #7e8ba0;
+  --accent: #46608f;
+  --accent-text: #a9c2f2;
+  --wall: #263654;
+  --good: #7fdca3;
+  --good-bg: #15332a;
+  --bad: #ffaca1;
+  --bad-bg: #3d2020;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-wall: var(--wall);
+  --color-pane: var(--pane);
+  --color-lamp: var(--lamp);
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-color: var(--edge) transparent;
+  }
+  /* Keep a focused box clear of the bar along the bottom. */
+  html { scroll-padding-block: 1rem 6rem; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+  h1, h2 { text-wrap: balance; }
+  h1 { font-stretch: 88%; }
+  ::selection {
+    background: var(--lamp);
+    color: #17202f;
+  }
+}
+
+@utility narrow { font-stretch: 78%; }
+
+@utility press {
+  transition: transform 140ms var(--ease-out-strong), background-color 140ms ease, border-color 140ms ease;
+  &:active:not(:disabled) { transform: scale(0.97); }
+}
+
+@utility enter {
+  transition: opacity 200ms var(--ease-out-strong), transform 200ms var(--ease-out-strong);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Light fills a window from the sill up, as far as this month has been paid. */
+@utility lit {
+  --bar: transparent calc(50% - 1.5px), var(--wall) 0 calc(50% + 1.5px), transparent 0;
+  background:
+    linear-gradient(to right, var(--bar)),
+    linear-gradient(to top, var(--bar)),
+    linear-gradient(to top, var(--lamp) var(--share), var(--pane) var(--share));
+}
+
+/* Hover only where there is a real pointer: a tap would leave these stuck on. */
+@utility hover-deepen {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) { background-color: color-mix(in oklab, var(--accent), black 14%); }
+  }
+}
+@utility hover-tint {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) { background-color: color-mix(in oklab, var(--accent-text) 8%, transparent); }
+  }
+}
+@utility hover-edge {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) { border-color: var(--accent-text); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press, .enter { transition-property: background-color, border-color, opacity; }
+  .press:active:not(:disabled), .enter { transform: none; }
+}
