@@ -2,6 +2,8 @@
 
 The rent book for small landlords in Kenya. "Pangisha" is Swahili for "rent out".
 
+**Use it at [pangisha-mu.vercel.app](https://pangisha-mu.vercel.app).** Choose "Look around with sample tenants" to try it.
+
 Paste your M-PESA messages and Pangisha finds the tenant for each payment, keeps every balance, and shows who has not paid.
 It works without internet, and nothing leaves the phone.
 
