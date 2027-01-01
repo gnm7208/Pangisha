@@ -11,13 +11,16 @@
     <script>
       // Pick the colours before the first paint. src/lib/theme.ts does the same later.
       ;(function () {
-        var theme
+        var saved = {}
         try {
-          theme = JSON.parse(localStorage.getItem('pangisha.settings') || '{}').theme
+          saved = JSON.parse(localStorage.getItem('pangisha.settings') || '{}') || {}
         } catch (e) {}
+        var theme = saved.theme
+        var second = saved.look === 'blueprint'
+        document.documentElement.dataset.look = second ? 'blueprint' : 'classic'
         var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-        if (dark) document.querySelector('meta[name="theme-color"]').content = '#121722'
+        document.querySelector('meta[name="theme-color"]').content = second ? (dark ? '#081f40' : '#0c3468') : dark ? '#121722' : '#eef1f4'
       })()
     </script>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />

@@ -6,6 +6,7 @@ import App from './App'
 import { bookStore } from './hooks/useBook'
 import { emptyBook } from './lib/book'
 import { dayKey } from './lib/dates'
+import { settingsStore } from './lib/settings'
 
 const open = (path = '/') =>
   render(
@@ -56,4 +57,15 @@ it('warns when the browser will not save', async () => {
   await user.click(screen.getByRole('button', { name: 'Look around with sample tenants' }))
   expect(screen.getByRole('alert')).toHaveTextContent('would not save the last change')
   expect(screen.getByRole('region', { name: 'Baraka Flats' })).toBeInTheDocument()
+})
+
+it('puts on the second look, keeps it, and takes it off again', async () => {
+  const user = userEvent.setup()
+  open('/settings')
+  expect(screen.getByRole('radio', { name: 'Classic' })).toBeChecked()
+  await user.click(screen.getByRole('radio', { name: 'Blueprint' }))
+  expect(document.documentElement.dataset.look).toBe('blueprint')
+  expect(settingsStore.get().look).toBe('blueprint')
+  await user.click(screen.getByRole('radio', { name: 'Classic' }))
+  expect(document.documentElement.dataset.look).toBe('classic')
 })

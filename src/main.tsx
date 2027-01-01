@@ -6,6 +6,7 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { startOffline } from './lib/offline'
 import { applyTheme } from './lib/theme'
 import './index.css'
+import './looks.css'
 
 applyTheme()
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme)

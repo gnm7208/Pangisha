@@ -18,6 +18,13 @@ It works without internet, and nothing leaves the phone.
 - **Monthly report** with an estimate of rental income tax from KRA's 2026/27 guide, and a spreadsheet of every payment.
 - **Backups** you save yourself.
 
+## A second look
+
+**Settings → Look → Blueprint** redraws the app as a building plan in white lines on blue, with paid rooms hatched in. The classic look stays the one
+you start with, and you can change back at any time. Both looks work in light and dark, and only the drawing changes.
+
+The second look is all in `src/looks.css`, under `[data-look]` on the `<html>` element. It was designed with Google Stitch.
+
 ## Run it
 
 ```bash

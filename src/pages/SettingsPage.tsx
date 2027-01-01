@@ -118,6 +118,13 @@ export function SettingsPage() {
 
       <Section title="App">
         <Pills
+          legend="Look"
+          name="look"
+          value={settings.look}
+          options={[{ value: 'classic', label: 'Classic' }, { value: 'blueprint', label: 'Blueprint' }]}
+          onChange={(look) => changeSettings({ look })}
+        />
+        <Pills
           legend="Colours"
           name="theme"
           value={settings.theme}

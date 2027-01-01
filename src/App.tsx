@@ -22,8 +22,8 @@ function useScrollToTop() {
 
 export default function App() {
   useScrollToTop()
-  const { theme } = useSettings()
-  useEffect(applyTheme, [theme])
+  const { theme, look } = useSettings()
+  useEffect(applyTheme, [theme, look])
   return (
     <Routes>
       <Route element={<Layout />}>

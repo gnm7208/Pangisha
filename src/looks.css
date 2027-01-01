@@ -1,0 +1,64 @@
+/* The second look, chosen in Settings: the building as an architect's blueprint. Designed in Google Stitch.
+   Nothing here applies while <html data-look> is "classic". These rules sit outside Tailwind's layers, so they win. */
+[data-look='blueprint'] {
+  color-scheme: dark;
+  /* A blueprint is blue in daylight too. Dark mode only deepens the paper. */
+  --page: #0c3468;
+  --surface: #03204a;
+  --grid: #ffffff14;
+  --ink: #ffffff;
+  --muted: #bfd3ee;
+  --line: #6f92c4;
+  --edge: #c3d6f0;
+  /* Pencil yellow: what is owed, and the one thing to press next. */
+  --accent: #f5c842;
+  --accent-text: #f5c842;
+  --wall: #03204a;
+  --pane: #03204a;
+  --good: #ffffff;
+  --good-bg: #17498a;
+  --bad: #f5c842;
+  --bad-bg: #03204a;
+  --draft: 'Ubuntu Mono', 'DejaVu Sans Mono', ui-monospace, 'Roboto Mono', monospace;
+}
+[data-look='blueprint'][data-theme='dark'] { --page: #081f40; --surface: #020f26; --wall: #020f26; --pane: #020f26; --grid: #ffffff0d; }
+
+[data-look='blueprint'] {
+  body { background: linear-gradient(to right, var(--grid) 1px, transparent 0) 0 0 / 20px 20px, linear-gradient(var(--grid) 1px, transparent 0) 0 0 / 20px 20px, var(--page); }
+  :is([class*='rounded']) { border-radius: 0; }
+  :is(.bg-surface, .bg-wall, dialog) { border-color: var(--edge); }
+
+  /* Small capitals, as a draughtsman letters a plan. */
+  :is(dt.text-muted, nav[aria-label='Main'] a, thead th) { font-family: var(--draft); text-transform: uppercase; letter-spacing: 0.04em; }
+  h1 { border-bottom: 2px solid var(--ink); padding-bottom: 0.35rem; width: 100%; }
+
+  .bg-accent { color: #03204a; }
+  :is(a, button).bg-accent { border: 2px solid var(--accent); font-weight: 700; }
+  :is(a, button, label).border-2.border-line { border-color: var(--edge); }
+  label:has(:checked):not(:has([type='checkbox'])) { background: var(--accent); color: #03204a; border-color: var(--accent); }
+  :is(input, select, textarea):not([type='radio'], [type='checkbox'], [type='file']) { background-color: var(--surface); border: 1.5px solid var(--edge); }
+
+  /* Figures stand on a dimension line: a rule with a tick at each end. */
+  dd:is(.text-3xl, .text-2xl) { width: fit-content; padding: 0 0.5rem 0.3rem; border-bottom: 1.5px solid; background: linear-gradient(currentColor, currentColor) left bottom / 1.5px 11px no-repeat, linear-gradient(currentColor, currentColor) right bottom / 1.5px 11px no-repeat; }
+
+  /* The front of the building, drawn and not painted. Hatching is rent paid, and plain yellow line is rent owed. */
+  section:has(> ul .lit) { border: 2px solid var(--ink); }
+  section:has(> ul .lit) > h2 { border-bottom: 1px solid var(--edge); padding-bottom: 0.6rem; }
+  section:has(> ul .lit) > ul { gap: 0; padding: 0; }
+  section:has(> ul .lit) li { box-shadow: 0 0 0 0.5px var(--edge); }
+  section:has(> ul .lit) li > a { padding: 0.5rem 0.6rem 0.6rem; height: 100%; }
+  .lit {
+    border: 1.5px solid var(--accent);
+    background:
+      linear-gradient(var(--pane) calc(100% - var(--share)), transparent 0),
+      repeating-linear-gradient(-45deg, #dbe7f8 0 1.5px, transparent 0 7px), var(--pane);
+  }
+  .lit[style*='100%'] { border-color: var(--ink); }
+  .text-\[\#ffb9af\] { color: var(--accent); }
+
+  nav[aria-label='Main'] { background: var(--surface); border-color: var(--ink); }
+  nav[aria-label='Main'] a { font-size: 0.8rem; color: var(--muted); }
+  nav[aria-label='Main'] a[aria-current='page'] { background: #17498a; color: var(--ink); }
+  .bg-bad-bg { border: 1.5px solid var(--accent); }
+}
+@media (width >= 40rem) { [data-look='blueprint'] nav[aria-label='Main'] a { font-size: 0.95rem; } }
